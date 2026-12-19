@@ -1,0 +1,68 @@
+name: Release
+# Run it from the Actions tab (or: gh workflow run release.yml -f tag=v1.0.0).
+# Makes Mynk.html, puts the web version on GitHub Pages, builds the apps for every device and the report server.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Release tag (e.g. v1.0.0)", required: true }
+permissions:
+  contents: write
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build one HTML file
+        run: python3 build.py "${TAG#v}"
+        env: { TAG: "${{ inputs.tag }}" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: Build the report server
+        working-directory: server
+        run: |
+          V="${{ inputs.tag }}"
+          for t in windows/amd64 linux/amd64 linux/arm64 darwin/arm64 darwin/amd64; do
+            os=${t%/*}; arch=${t#*/}; ext=""; [ "$os" = windows ] && ext=".exe"
+            CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "../MynkServer-$os-$arch$ext" .
+          done
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          name: Mynk ${{ inputs.tag }}
+          make_latest: true
+          body: |
+            **Mynk** – bike navigation like Waze: bike routes, voice turns, hazard reports, bike places nearby, wind on your route, ride history. In Lithuanian, English and Russian.
+
+            - **Browser:** https://vakajank-cy.github.io/mynk/ or `Mynk.html`
+            - **Android:** `Mynk.apk` · **iPhone:** `Mynk.ipa` (AltStore or Sideloadly)
+            - **Windows / Mac / Linux:** `-Setup-` installer, `.dmg`, `.AppImage`, `.deb`
+            - **Report server** (to share reports with other riders): `MynkServer-…`
+          files: |
+            dist/Mynk.html
+            MynkServer-*
+      - uses: actions/upload-artifact@v4
+        with: { name: web, path: dist/index.html }
+      - name: Put the web version on GitHub Pages
+        run: |
+          mkdir -p _site && cp dist/index.html _site/ && cp assets/icon.png _site/icon.png && touch _site/.nojekyll
+          cd _site && git init -q -b gh-pages && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Mynk ${{ inputs.tag }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+  apps:
+    needs: web
+    uses: Vakajank-cy/nova-setup/.github/workflows/web-app.yml@main
+    permissions:
+      contents: write
+    with:
+      tag: ${{ inputs.tag }}
+      name: "Mynk"
+      id: lt.vakaris.mynk
+      file: Mynk
+      icon: assets/icon.png
+      background: "#0b6b36"
+      accent: "#0f8a45"
+      category: public.app-category.navigation
+      description: "Mynk: bike navigation like Waze."
+      description-lt: "Mynk: dviratininkų navigacija kaip Waze."
+      device: location,keep-awake

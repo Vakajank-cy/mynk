@@ -1,0 +1,13 @@
+{
+  "name": "mynk",
+  "version": "1.0.0",
+  "description": "Mynk: bike navigation like Waze",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "devDependencies": {
+    "leaflet": "^1.9.4"
+  }
+}
