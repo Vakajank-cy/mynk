@@ -1,7 +1,7 @@
-/* Mynk: bike navigation like Waze. Bike routes (BRouter), turn-by-turn voice, hazard reports shared with
+/* Pedal: bike navigation like Waze. Bike routes (BRouter), turn-by-turn voice, hazard reports shared with
    other riders, bike places nearby (OpenStreetMap), wind on your route, ride recording and history. */
 'use strict';
-const VERSION = window.MYNK_VERSION || '1.0.0';
+const VERSION = window.MYNK_VERSION || '1.1.0';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24,9 +24,9 @@ const T = {
     ahead: 'Priekyje', places: 'Netoliese', poi: { water: 'Vanduo', repair: 'Taisymo stotelė', shop: 'Dviračių parduotuvė', parking: 'Stovėjimas' },
     zoomIn: 'Priartink žemėlapį, kad matytum vietas.', rides: 'Mano važiavimai', noRides: 'Dar nėra važiavimų.', freeRide: 'Važiuoti be maršruto', recording: 'Įrašau važiavimą', total: 'Iš viso', co2: 'CO₂ sutaupyta', rideSaved: 'Važiavimas išsaugotas',
     home: 'Namai', work: 'Darbas', setHome: 'Nustatyti namus', setWork: 'Nustatyti darbą', saved: 'Išsaugotos vietos', addFav: 'Išsaugoti vietą', favName: 'Pavadinimas',
-    settings: 'Nustatymai', voice: 'Balsas', voiceOn: 'Įjungtas', voiceOff: 'Išjungtas', lang: 'Kalba', server: 'Bendrų pranešimų serveris', serverHint: 'Pvz. https://mynk.example.lt – tada pranešimus matys visi Mynk vairuotojai. Tuščia – tik tavo telefone.',
+    settings: 'Nustatymai', voice: 'Balsas', voiceOn: 'Įjungtas', voiceOff: 'Išjungtas', lang: 'Kalba', server: 'Bendrų pranešimų serveris', serverHint: 'Pvz. https://mynk.example.lt – tada pranešimus matys visi Pedal vairuotojai. Tuščia – tik tavo telefone.',
     gpx: 'GPX failas', wind: 'Vėjas', headwind: 'Vėjas į priekį', tailwind: 'Vėjas į nugarą', sidewind: 'Šoninis vėjas', locErr: 'Nepavyko nustatyti vietos. Leisk programai naudoti vietą.', offline: 'Nėra interneto',
-    about: 'Mynk – nemokama atviro kodo dviratininkų navigacija. Maršrutai: BRouter. Žemėlapis: OpenStreetmap, CyclOSM. Vietos: Photon, Overpass. Orai: Open-Meteo.',
+    about: 'Pedal – nemokama atviro kodo dviratininkų navigacija. Maršrutai: BRouter. Žemėlapis: OpenStreetmap, CyclOSM. Vietos: Photon, Overpass. Orai: Open-Meteo.',
     layer: 'Žemėlapis', layers: { cycle: 'Dviračių', std: 'Įprastas' }, pickOnMap: 'Paspausk žemėlapyje', here: 'Čia', share: 'Dalintis', sure: 'Tikrai ištrinti?',
     safe: 'Važiuok atsargiai ir nežiūrėk į telefoną važiuodamas.',
   },
@@ -42,9 +42,9 @@ const T = {
     ahead: 'Ahead', places: 'Nearby', poi: { water: 'Water', repair: 'Repair station', shop: 'Bike shop', parking: 'Parking' },
     zoomIn: 'Zoom in to see places.', rides: 'My rides', noRides: 'No rides yet.', freeRide: 'Ride without a route', recording: 'Recording ride', total: 'Total', co2: 'CO₂ saved', rideSaved: 'Ride saved',
     home: 'Home', work: 'Work', setHome: 'Set home', setWork: 'Set work', saved: 'Saved places', addFav: 'Save place', favName: 'Name',
-    settings: 'Settings', voice: 'Voice', voiceOn: 'On', voiceOff: 'Off', lang: 'Language', server: 'Shared reports server', serverHint: 'For example https://mynk.example.com – then every Mynk rider sees the reports. Empty: only on your phone.',
+    settings: 'Settings', voice: 'Voice', voiceOn: 'On', voiceOff: 'Off', lang: 'Language', server: 'Shared reports server', serverHint: 'For example https://mynk.example.com – then every Pedal rider sees the reports. Empty: only on your phone.',
     gpx: 'GPX file', wind: 'Wind', headwind: 'Headwind', tailwind: 'Tailwind', sidewind: 'Crosswind', locErr: 'Could not get your location. Allow the app to use location.', offline: 'No internet',
-    about: 'Mynk is free, open-source bike navigation. Routes: BRouter. Map: OpenStreetMap, CyclOSM. Places: Photon, Overpass. Weather: Open-Meteo.',
+    about: 'Pedal is free, open-source bike navigation. Routes: BRouter. Map: OpenStreetMap, CyclOSM. Places: Photon, Overpass. Weather: Open-Meteo.',
     layer: 'Map', layers: { cycle: 'Cycling', std: 'Standard' }, pickOnMap: 'Tap the map', here: 'Here', share: 'Share', sure: 'Really delete?',
     safe: 'Ride carefully and do not look at your phone while riding.',
   },
@@ -60,9 +60,9 @@ const T = {
     ahead: 'Впереди', places: 'Рядом', poi: { water: 'Вода', repair: 'Станция ремонта', shop: 'Веломагазин', parking: 'Парковка' },
     zoomIn: 'Приблизь карту, чтобы увидеть места.', rides: 'Мои поездки', noRides: 'Поездок пока нет.', freeRide: 'Ехать без маршрута', recording: 'Записываю поездку', total: 'Всего', co2: 'CO₂ сэкономлено', rideSaved: 'Поездка сохранена',
     home: 'Дом', work: 'Работа', setHome: 'Указать дом', setWork: 'Указать работу', saved: 'Сохранённые места', addFav: 'Сохранить место', favName: 'Название',
-    settings: 'Настройки', voice: 'Голос', voiceOn: 'Вкл.', voiceOff: 'Выкл.', lang: 'Язык', server: 'Сервер общих сообщений', serverHint: 'Например https://mynk.example.com — тогда сообщения увидят все велосипедисты Mynk. Пусто — только на твоём телефоне.',
+    settings: 'Настройки', voice: 'Голос', voiceOn: 'Вкл.', voiceOff: 'Выкл.', lang: 'Язык', server: 'Сервер общих сообщений', serverHint: 'Например https://mynk.example.com — тогда сообщения увидят все велосипедисты Pedal. Пусто — только на твоём телефоне.',
     gpx: 'Файл GPX', wind: 'Ветер', headwind: 'Встречный ветер', tailwind: 'Попутный ветер', sidewind: 'Боковой ветер', locErr: 'Не удалось определить место. Разреши приложению доступ к геолокации.', offline: 'Нет интернета',
-    about: 'Mynk — бесплатная велонавигация с открытым кодом. Маршруты: BRouter. Карта: OpenStreetMap, CyclOSM. Места: Photon, Overpass. Погода: Open-Meteo.',
+    about: 'Pedal — бесплатная велонавигация с открытым кодом. Маршруты: BRouter. Карта: OpenStreetMap, CyclOSM. Места: Photon, Overpass. Погода: Open-Meteo.',
     layer: 'Карта', layers: { cycle: 'Велосипедная', std: 'Обычная' }, pickOnMap: 'Нажми на карту', here: 'Здесь', share: 'Поделиться', sure: 'Точно удалить?',
     safe: 'Езди осторожно и не смотри в телефон на ходу.',
   },
@@ -347,7 +347,7 @@ function renderRoute() {
     <p class="muted" style="margin:8px 0 0">${esc(t('safe'))}</p>`);
   bindRouteHead();
   $('#go').onclick = startNav;
-  $('#gpx').onclick = () => downloadGpx(r.pts, r.ele, DEST?.name || 'Mynk');
+  $('#gpx').onclick = () => downloadGpx(r.pts, r.ele, DEST?.name || 'Pedal');
 }
 function bindRouteHead() {
   $('#x').onclick = endRoute;
@@ -484,13 +484,13 @@ function openRide(r, k) {
     <div class="stats"><div class="stat"><b>${fmtDur(r.moving)}</b><span>${esc(t('time'))}</span></div><div class="stat"><b>${r.moving ? ((r.dist / r.moving) * 3.6).toFixed(1) : 0}</b><span>${esc(t('avg'))} km/h</span></div><div class="stat"><b>${r.max}</b><span>${esc(t('max'))} km/h</span></div></div>
     <p class="muted">${new Date(r.start).toLocaleString(LOCALE[LANG])} · ${esc(t('climb'))} ${r.climb} m</p>
     <div class="row"><button class="btn light" id="rg" style="flex:1">${esc(t('gpx'))}</button><button class="btn red" id="rd">${esc(t('del'))}</button></div>`, () => {
-    $('#rg').onclick = () => downloadGpx(r.pts, r.pts.map((p) => p[2]), 'Mynk ' + new Date(r.start).toISOString().slice(0, 10), r.start);
+    $('#rg').onclick = () => downloadGpx(r.pts, r.pts.map((p) => p[2]), 'Pedal ' + new Date(r.start).toISOString().slice(0, 10), r.start);
     $('#rd').onclick = () => { if (!confirm(t('sure'))) return; const a = store.get('rides', []); a.splice(k, 1); store.set('rides', a); trackLine.setLatLngs([]); closeDialog(); };
   });
 }
 function downloadGpx(pts, ele, name, start) {
   const x = (s) => esc(s);
-  const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Mynk ${VERSION}" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${x(name)}</name><trkseg>\n` +
+  const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Pedal ${VERSION}" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${x(name)}</name><trkseg>\n` +
     pts.map((p, i) => `<trkpt lat="${p[0]}" lon="${p[1]}">${ele && ele[i] != null ? `<ele>${ele[i]}</ele>` : ''}</trkpt>`).join('\n') + '\n</trkseg></trk></gpx>\n';
   const blob = new Blob([gpx], { type: 'application/gpx+xml' }), fname = name.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') + '.gpx';
   const file = new File([blob], fname, { type: 'application/gpx+xml' });
@@ -584,7 +584,7 @@ function openMenu() {
     ${['home', 'work'].map((k) => `<div class="item"><div class="ic">${k === 'home' ? '🏠' : '💼'}</div><div class="t"><b>${esc(t(k))}</b><span>${store.get(k, null) ? '✓' : '–'}</span></div><button class="btn light" data-set="${k}">✎</button></div>`).join('')}
     ${store.get('favs', []).map((f, i) => `<div class="item"><div class="ic">⭐</div><div class="t"><b>${esc(f.name)}</b></div><button class="btn red" data-delfav="${i}">✕</button></div>`).join('')}
     <label class="f">${esc(t('server'))}</label><input class="i" id="srv" type="url" placeholder="https://" value="${esc(store.get('server', ''))}"><p class="muted">${esc(t('serverHint'))}</p>
-    <p class="muted" style="margin-top:16px">${esc(t('about'))}</p><p class="muted">Mynk v${esc(VERSION)} · <a href="https://github.com/Vakajank-cy/mynk" target="_blank" rel="noopener">GitHub</a></p>`, () => {
+    <p class="muted" style="margin-top:16px">${esc(t('about'))}</p><p class="muted">Pedal v${esc(VERSION)} · <a href="https://github.com/Vakajank-cy/mynk" target="_blank" rel="noopener">GitHub</a></p>`, () => {
     $$('[data-l]').forEach((b) => (b.onclick = () => { LANG = b.dataset.l; store.set('lang', LANG); closeDialog(); render(); }));
     $$('[data-v]').forEach((b) => (b.onclick = () => { store.set('voice', b.dataset.v === '1'); openMenu(); }));
     $$('[data-ly]').forEach((b) => (b.onclick = () => { map.removeLayer(LAYERS[LAYER]); LAYER = b.dataset.ly; store.set('layer', LAYER); LAYERS[LAYER].addTo(map); openMenu(); }));

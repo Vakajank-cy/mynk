@@ -1,6 +1,6 @@
-// Mynk server: keeps hazard reports from Mynk riders so everyone sees them (like Waze).
+// Pedal server: keeps hazard reports from Pedal riders so everyone sees them (like Waze).
 // Run it on any computer that is always on:  mynk-server -addr :8660 -data reports.json
-// Then put its address (for example https://mynk.example.lt) into Mynk → Settings → Shared reports server.
+// Then put its address (for example https://mynk.example.lt) into Pedal → Settings → Shared reports server.
 //
 //	GET  /api/reports?s=&w=&n=&e=   reports inside the box
 //	POST /api/reports               {id,type,lat,lon}
@@ -64,9 +64,9 @@ func main() {
 	mux.HandleFunc("/api/reports/", cors(vote))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Write([]byte("Mynk server " + version + " – " + strconv.Itoa(count()) + " reports\n"))
+		w.Write([]byte("Pedal server " + version + " – " + strconv.Itoa(count()) + " reports\n"))
 	})
-	log.Printf("Mynk server %s on %s, data in %s", version, *addr, file)
+	log.Printf("Pedal server %s on %s, data in %s", version, *addr, file)
 	log.Fatal(http.ListenAndServe(*addr, mux))
 }
 

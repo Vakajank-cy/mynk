@@ -1,7 +1,7 @@
 {
   "name": "mynk",
-  "version": "1.0.0",
-  "description": "Mynk: bike navigation like Waze",
+  "version": "1.1.0",
+  "description": "Pedal: bike navigation like Waze",
   "license": "MIT",
   "private": true,
   "scripts": {

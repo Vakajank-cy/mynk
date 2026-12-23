@@ -1,6 +1,6 @@
-<p align="center"><img src="assets/icon.png" width="120" alt="Mynk icon"></p>
+<p align="center"><img src="assets/icon.png" width="120" alt="Pedal icon"></p>
 
-<h1 align="center">Mynk</h1>
+<h1 align="center">Pedal</h1>
 
 <p align="center"><b>Bike navigation like Waze.</b><br>
 Bike-friendly routes, voice turn-by-turn directions, hazard reports from other riders, bike places nearby and ride history.<br>
@@ -28,8 +28,8 @@ In Lithuanian, English and Russian. Free and open source.</p>
 7. **Voice directions** in Lithuanian, English or Russian ("In 150 m turn left").
 8. **Automatic new route** when you leave the planned route.
 9. **Hazard reports like Waze**: pothole, glass, road works, closed path, dangerous crossing, heavy traffic, dog, bad surface, puddles, slippery, nice route.
-10. **Warnings ahead**: Mynk tells you (by voice too) when a report is on your route.
-11. **Shared reports**: run the small Mynk server and every rider sees the reports; riders vote "still there" or "gone".
+10. **Warnings ahead**: Pedal tells you (by voice too) when a report is on your route.
+11. **Shared reports**: run the small Pedal server and every rider sees the reports; riders vote "still there" or "gone".
 12. **Bike places nearby** from OpenStreetMap: drinking water, repair stations, bike shops and bike parking.
 13. **Cycling map** ([CyclOSM](https://www.cyclosm.org)) or the standard OpenStreetMap map.
 14. **Ride recording** with or without a route: distance, time, average and top speed, climbing.
@@ -44,10 +44,10 @@ Ride carefully and do not look at your phone while riding.
 
 | Device | File |
 | --- | --- |
-| Any browser | [vakajank-cy.github.io/mynk](https://vakajank-cy.github.io/mynk/) or `Mynk.html` |
-| Android | `Mynk.apk` |
-| iPhone | `Mynk.ipa` (install with AltStore or Sideloadly) |
-| Windows | `Mynk-Setup-…exe` (installer) or `…portable.exe` |
+| Any browser | [vakajank-cy.github.io/mynk](https://vakajank-cy.github.io/mynk/) or `Pedal.html` |
+| Android | `Pedal.apk` |
+| iPhone | `Pedal.ipa` (install with AltStore or Sideloadly) |
+| Windows | `Pedal-Setup-…exe` (installer) or `…portable.exe` |
 | Mac | `.dmg` (arm64 = Apple chip, x64 = Intel) |
 | Linux | `.AppImage` or `.deb` |
 | Report server | `MynkServer-windows-amd64.exe`, `-linux-amd64`, `-linux-arm64`, `-darwin-arm64`, `-darwin-amd64` |
@@ -60,7 +60,7 @@ Reports stay on your phone until you connect a server. The server is one small p
 MynkServer-linux-amd64 -addr :8660 -data mynk-reports.json
 ```
 
-Make it reachable from the internet over HTTPS (for example with a Cloudflare Tunnel, like the 10 FM radio), then put its address into **Mynk → ☰ → Shared reports server**. Reports disappear after 3 days, or sooner when 3 riders say "gone". Each address can add at most 30 reports or votes per hour.
+Make it reachable from the internet over HTTPS (for example with a Cloudflare Tunnel, like the 10 FM radio), then put its address into **Pedal → ☰ → Shared reports server**. Reports disappear after 3 days, or sooner when 3 riders say "gone". Each address can add at most 30 reports or votes per hour.
 
 API: `GET /api/reports?s=&w=&n=&e=`, `POST /api/reports`, `POST /api/reports/{id}/up`, `POST /api/reports/{id}/gone`.
 
@@ -80,7 +80,7 @@ cd server && go build .
 
 ## Lietuviškai
 
-**Mynk** – dviratininkų navigacija kaip Waze: saugūs dviračių maršrutai, balsu sakomi posūkiai, pranešimai apie duobes ir kitus pavojus (juos mato visi), vanduo ir taisymo stotelės netoliese, vėjas maršrute, važiavimų istorija. Veikia telefone, kompiuteryje ir naršyklėje, lietuvių, anglų ir rusų kalbomis.
+**Pedal** – dviratininkų navigacija kaip Waze: saugūs dviračių maršrutai, balsu sakomi posūkiai, pranešimai apie duobes ir kitus pavojus (juos mato visi), vanduo ir taisymo stotelės netoliese, vėjas maršrute, važiavimų istorija. Veikia telefone, kompiuteryje ir naršyklėje, lietuvių, anglų ir rusų kalbomis.
 
 ## License
 

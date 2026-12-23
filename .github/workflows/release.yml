@@ -1,6 +1,6 @@
 name: Release
 # Run it from the Actions tab (or: gh workflow run release.yml -f tag=v1.0.0).
-# Makes Mynk.html, puts the web version on GitHub Pages, builds the apps for every device and the report server.
+# Makes Pedal.html, puts the web version on GitHub Pages, builds the apps for every device and the report server.
 on:
   workflow_dispatch:
     inputs:
@@ -28,17 +28,17 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
-          name: Mynk ${{ inputs.tag }}
+          name: Pedal ${{ inputs.tag }}
           make_latest: true
           body: |
-            **Mynk** – bike navigation like Waze: bike routes, voice turns, hazard reports, bike places nearby, wind on your route, ride history. In Lithuanian, English and Russian.
+            **Pedal** – bike navigation like Waze: bike routes, voice turns, hazard reports, bike places nearby, wind on your route, ride history. In Lithuanian, English and Russian.
 
-            - **Browser:** https://vakajank-cy.github.io/mynk/ or `Mynk.html`
-            - **Android:** `Mynk.apk` · **iPhone:** `Mynk.ipa` (AltStore or Sideloadly)
+            - **Browser:** https://vakajank-cy.github.io/mynk/ or `Pedal.html`
+            - **Android:** `Pedal.apk` · **iPhone:** `Pedal.ipa` (AltStore or Sideloadly)
             - **Windows / Mac / Linux:** `-Setup-` installer, `.dmg`, `.AppImage`, `.deb`
             - **Report server** (to share reports with other riders): `MynkServer-…`
           files: |
-            dist/Mynk.html
+            dist/Pedal.html
             MynkServer-*
       - uses: actions/upload-artifact@v4
         with: { name: web, path: dist/index.html }
@@ -46,7 +46,7 @@ jobs:
         run: |
           mkdir -p _site && cp dist/index.html _site/ && cp assets/icon.png _site/icon.png && touch _site/.nojekyll
           cd _site && git init -q -b gh-pages && git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Mynk ${{ inputs.tag }}"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Pedal ${{ inputs.tag }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
   apps:
@@ -56,13 +56,14 @@ jobs:
       contents: write
     with:
       tag: ${{ inputs.tag }}
-      name: "Mynk"
+      name: "Pedal"
       id: lt.vakaris.mynk
-      file: Mynk
+      file: Pedal
+      old-name: "Mynk"
       icon: assets/icon.png
       background: "#0b6b36"
       accent: "#0f8a45"
       category: public.app-category.navigation
-      description: "Mynk: bike navigation like Waze."
-      description-lt: "Mynk: dviratininkų navigacija kaip Waze."
+      description: "Pedal: bike navigation like Waze."
+      description-lt: "Pedal: dviratininkų navigacija kaip Waze."
       device: location,keep-awake
